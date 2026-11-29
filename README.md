@@ -138,3 +138,8 @@ docker run --env-file .env -p 3020:3020 -p 3004:3004 ais-its-mvp-api
 The image runs `node dist/bin/www.js` as the `node` user on `PORT=3020` with a
 health check on `GET /`; `node dist/bin/check-env.js` and
 `node dist/bin/check-formulas.js` run the checks inside it.
+
+## License
+
+Private License ([LICENSE](LICENSE)); `package.json` declares `UNLICENSED`. Use and
+modification are restricted to authorized users only.
