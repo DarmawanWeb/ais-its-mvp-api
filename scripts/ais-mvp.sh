@@ -157,8 +157,9 @@ load_config() {
 # KEY='value' with single quotes escaped, so any URL or token survives `. config.env`.
 kv() { printf "%s='%s'\n" "$1" "$(printf '%s' "$2" | sed "s/'/'\\\\''/g")"; }
 
-ask() { # ask <prompt> <default> [secret]
+ask() { # ask <prompt> <value-from-environment> [secret] — asks only when no value was given
   local answer=""
+  if [ -n "$2" ]; then printf '%s' "$2"; return; fi
   if [ -t 0 ]; then
     if [ "${3:-}" = secret ]; then read -r -s -p "  $1: " answer; echo >&2; else read -r -p "  $1: " answer; fi
   fi
@@ -210,7 +211,10 @@ create_config() {
     kv REFRESH_TOKEN_EXPIRATION 30d
   } > "$CONFIG"
   chmod 600 "$CONFIG"
-  ok "Disimpan di $CONFIG"
+  ok "Feed AIS utama : ${uri:-(kosong)}"
+  ok "Feed AIS Batam : ${batam:-(kosong)}"
+  if [ -n "$token" ]; then ok "Token websocket: (terisi)"; else ok "Token websocket: (kosong)"; fi
+  ok "Disimpan di $CONFIG (ubah dengan: ais-config)"
 }
 
 # PM2 ecosystem generated from config.env (JSON-encoded by node, so values need no escaping).
